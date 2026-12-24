@@ -1,0 +1,19 @@
+name: Check policies
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JSON files
+        run: |
+          for file in policies/*.json; do
+            echo "Checking $file"
+            python3 -m json.tool "$file" > /dev/null
+          done
