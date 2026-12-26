@@ -13,5 +13,11 @@
       "Action": "s3:GetObject",
       "Resource": "arn:aws:s3:::example-bucket-name/*"
     }
+{
+      "Sid": "DenyDelete",
+      "Effect": "Deny",
+      "Action": "s3:DeleteObject",
+      "Resource": "arn:aws:s3:::example-bucket-name/*"
+    }
   ]
 }
